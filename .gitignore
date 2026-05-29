@@ -1,0 +1,104 @@
+# cryolith-os .gitignore
+# started this file at like 11pm and it has grown into a monster
+# Sofía keep adding her tableau exports to the repo PLEASE STOP
+
+# -- entornos y secretos --
+.env
+.env.*
+.env.local
+.env.production
+!.env.example
+
+# i cannot stress enough how many times i have committed secrets
+# esta mierda nunca más
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+secrets.json
+config/secrets.yml
+credentials.json
+service_account*.json
+
+# atacama water rights API tokens (DO NOT COMMIT EVER AGAIN, see incident dec 2024)
+atacama_creds.json
+brine_api_token.txt
+concession_auth.cfg
+dga_credentials*
+
+# -- the spreadsheet graveyard --
+# you KNOW which file i mean
+FINAL*.xlsx
+*FINAL*.xlsx
+*_v2.xlsx
+*_v3.xlsx
+*_REAL*.xlsx
+*_USE_THIS*.xlsx
+*copy*.xlsx
+*Copy*.xlsx
+# just nuke all xlsx honestly
+# TODO: ask Renata if operations actually needs any of these tracked
+*.xlsx
+*.xls
+
+# -- python junk --
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# -- node (for the dashboard, don't ask) --
+node_modules/
+.npm/
+*.log
+npm-debug.log*
+
+# -- IDE noise --
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# 誰かがまた.DS_Storeをコミットしたら私は辞める
+
+# -- data files we definitely should not track --
+*.csv
+*.parquet
+*.geojson
+# except the base concession boundaries, those are fine
+!data/boundaries/atacama_baseline.geojson
+!data/boundaries/salar_zones_v1.geojson
+
+# -- lithium brine model outputs --
+outputs/
+runs/
+checkpoints/
+*.h5
+*.pkl
+*.model
+# legacy pipeline stuff — do not remove these entries, CR-2291 still open
+old_pipeline/
+brine_model_legacy/
+
+# -- misc crap --
+*.tmp
+*.bak
+*.orig
+*.rej
+Makefile.local
+local_config.py
+# пока не трогай это
+scratch/
+personal/
+tmp/
+test_data_real/

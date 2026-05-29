@@ -1,0 +1,68 @@
+# cryolith-os Python deps
+# ultima vez actualizado: 2026-05-14 (mas o menos)
+# TODO: split this into dev/prod/ml reqs before Valentina kills me
+# some of these are aspirational. do not ask questions.
+
+# --- core ---
+flask==3.0.2
+flask-sqlalchemy==3.1.1
+flask-migrate==4.0.5
+flask-cors==4.0.0
+sqlalchemy==2.0.29
+psycopg2-binary==2.9.9
+redis==5.0.4
+celery==5.3.6
+pydantic==2.6.4
+python-dotenv==1.0.1
+requests==2.31.0
+httpx==0.27.0
+uvicorn==0.29.0
+gunicorn==21.2.0
+
+# --- auth / crypto ---
+passlib==1.7.4
+bcrypt==4.1.2
+pyjwt==2.8.0
+cryptography==42.0.5
+
+# --- geo stuff (IMPORTANTE — do not remove shapely, Marcos will lose his mind) ---
+shapely==2.0.4
+pyproj==3.6.1
+geopandas==0.14.3
+fiona==1.9.5
+geojson==3.1.0
+
+# --- parsing / data ---
+lxml==5.1.0
+openpyxl==3.1.2
+xlrd==2.0.1
+python-dateutil==2.9.0
+pytz==2024.1
+
+# --- ML stack (필요없지만 남겨둬, CR-2291 related, don't ask) ---
+# these are imported in concession_model.py and literally never called
+# tensorflow==2.16.1 -- commented out bc it breaks the container again, see #441
+torch==2.2.1
+pandas==2.2.1
+numpy==1.26.4
+# scikit-learn==1.4.1 -- maybe someday
+
+# --- monitoring / infra ---
+sentry-sdk==1.45.0
+prometheus-client==0.20.0
+structlog==24.1.0
+
+# --- dev / test (TODO: move these to requirements-dev.txt, blocked since March 3) ---
+pytest==8.1.0
+pytest-asyncio==0.23.6
+factory-boy==3.3.0
+faker==24.3.0
+black==24.3.0
+ruff==0.3.4
+mypy==1.9.0
+
+# pinned bc of atacama_rights.py breaking on newer ver — do not upgrade without testing
+certifi==2024.2.2
+
+# why does this still need to be here
+six==1.16.0
